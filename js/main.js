@@ -63,9 +63,10 @@ const startOnePassAutoScroll = (carousel, duration = 18000, delay = 2000) => {
 document.querySelectorAll(".event-card[data-event-date]").forEach(card => {
   const raw = card.getAttribute("data-event-date")
   if (!raw) return
-  const [year, month] = raw.split("-").map(Number)
+  const [year, month, day] = raw.split("-").map(Number)
   const now = new Date()
-  const eventEnd = new Date(year, month, 0) // last day of that month
+  // With a day (YYYY-MM-DD) the event ends at the end of that day; otherwise the last day of the month
+  const eventEnd = day ? new Date(year, month - 1, day, 23, 59, 59) : new Date(year, month, 0, 23, 59, 59)
   const isPast = now > eventEnd
   const badge = document.createElement("span")
   badge.className = isPast ? "event-status event-status-past" : "event-status event-status-upcoming"

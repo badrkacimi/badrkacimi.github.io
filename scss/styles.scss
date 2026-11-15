@@ -590,6 +590,10 @@ img {
     flex: 1;
 }
 
+.event-card-body > .event-type {
+    margin-bottom: 0.75rem;
+}
+
 .event-title {
     font-size: var(--h3-font-size);
     color: var(--title-color);
