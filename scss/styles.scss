@@ -1566,3 +1566,66 @@ img {
         max-width: none;
     }
 }
+/* ============================================================
+   Card design polish — shared across all card types
+   (events, videos, certifications, hobbies, articles)
+   ============================================================ */
+.event-card,
+.video-card,
+.cert-card,
+.hobby-card,
+.medium-article-card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 2px rgba(15, 58, 125, 0.04), 0 10px 28px rgba(15, 58, 125, 0.08);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-color), var(--primary-light), var(--accent-light), var(--accent-color));
+        background-size: 300% 100%;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    &:hover {
+        transform: translateY(-12px) scale(1.015);
+        border-color: transparent;
+        box-shadow: 0 2px 4px rgba(15, 58, 125, 0.05), 0 22px 48px rgba(22, 160, 133, 0.22), 0 10px 20px rgba(15, 58, 125, 0.12);
+
+        &::after {
+            opacity: 1;
+            transform: translateY(0);
+            animation: card-accent-flow 3s linear infinite;
+        }
+    }
+}
+
+@keyframes card-accent-flow {
+    0% { background-position: 0% 0; }
+    100% { background-position: 300% 0; }
+}
+
+.dark-theme {
+    .event-card,
+    .video-card,
+    .cert-card,
+    .hobby-card,
+    .medium-article-card {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 30px rgba(0, 0, 0, 0.35);
+
+        &:hover {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 50px rgba(20, 184, 166, 0.28), 0 10px 22px rgba(0, 0, 0, 0.4);
+        }
+    }
+}
