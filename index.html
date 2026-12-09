@@ -136,54 +136,27 @@
     </section>
 
     <div class="section-intro community-intro container">
-        <p class="community-lead">An active contributor to the technology community &mdash; regularly sharing knowledge and insights at conferences and user groups:</p>
-        <div class="community-grid" id="community-grid">
-            <div class="community-chip" style="--chip-accent:#e76f00">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">BeJUG</span>
-                <span class="community-role">Belgium Java User Group</span>
+        <p class="community-lead">An active contributor to the technology community</p>
+        <div class="community-wall" id="community-wall">
+            <div class="community-logo-item" style="--chip-accent:#e76f00">
+                <div class="community-logo"><img src="assets/logos/bejug.png" alt="BeJUG logo" loading="lazy"></div>
+                <span class="community-logo-name">JUGs</span>
+                <span class="community-logo-role">BeJUG · BruJUG</span>
             </div>
-            <div class="community-chip" style="--chip-accent:#5382a1">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">BruJUG</span>
-                <span class="community-role">Brussels Java User Group</span>
+            <div class="community-logo-item" style="--chip-accent:#ff5252">
+                <div class="community-logo"><img src="assets/logos/devoxx.jpg" alt="Devoxx logo" loading="lazy"></div>
+                <span class="community-logo-name">Devoxx &amp; Voxxed Days</span>
+                <span class="community-logo-role">Speaker · Reviewer</span>
             </div>
-            <div class="community-chip" style="--chip-accent:#ff5252">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">Devoxx Belgium</span>
-                <span class="community-role">Reviewer</span>
+            <div class="community-logo-item" style="--chip-accent:#78b833">
+                <div class="community-logo"><img src="assets/logos/javaland.png" alt="JavaLand logo" loading="lazy"></div>
+                <span class="community-logo-name">JavaLand</span>
+                <span class="community-logo-role">Speaker</span>
             </div>
-            <div class="community-chip" style="--chip-accent:#00a9a5">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">Voxxed Days Amsterdam</span>
-                <span class="community-role">Community Reviewer</span>
-            </div>
-            <div class="community-chip" style="--chip-accent:#1d8fa8">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">Voxxed Days Luxembourg</span>
-                <span class="community-role">Conference</span>
-            </div>
-            <div class="community-chip" style="--chip-accent:#c1272d">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">Devoxx Morocco</span>
-                <span class="community-role">Conference</span>
-            </div>
-            <div class="community-chip" style="--chip-accent:#78b833">
-                <span class="community-logo"><i class="fab fa-java"></i></span>
-                <span class="community-name">JavaLand</span>
-                <span class="community-role">Conference</span>
-            </div>
-            <div class="community-chip" style="--chip-accent:#0078d4">
-                <span class="community-logo community-logo-ms">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
-                        <rect x="13" y="1" width="10" height="10" fill="#7fba00"/>
-                        <rect x="1" y="13" width="10" height="10" fill="#00a4ef"/>
-                        <rect x="13" y="13" width="10" height="10" fill="#ffb900"/>
-                    </svg>
-                </span>
-                <span class="community-name">Microsoft Foundry &amp; Azure</span>
-                <span class="community-role">User Group Utrecht</span>
+            <div class="community-logo-item" style="--chip-accent:#0078d4">
+                <div class="community-logo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg></div>
+                <span class="community-logo-name">Microsoft &amp; Azure</span>
+                <span class="community-logo-role">User Group Utrecht</span>
             </div>
         </div>
     </div>
@@ -192,235 +165,146 @@
         <h2 class="section-title">Speaking and Conference events</h2>
         <span class="section-subtitle">Speaking engagements, meetups, and tech events</span>
 
-        <div class="events-carousel-wrapper">
-            <div class="events-carousel">
-                <div class="events-slider" id="events-slider">
+        <ol class="timeline" id="events-timeline">
 
-                    <!-- Event: JavaLand 2027 -->
-                    <div class="event-card" data-event-date="2027-03-03">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-conference"><i class="fas fa-microphone"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> Mar 2027</span>
+            <li class="timeline-item" data-event-date="2027-03-03">
+                <div class="timeline-date"><span class="t-month">Mar</span><span class="t-year">2027</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-landmark"></i> Conference</span>
                         </div>
-                        <div class="event-card-banner">
-                            <img src="https://www.javaland.eu/fileadmin/DOAG/News-Bilder/2026-JL_Nachbericht_1000x750_web_2.jpg" alt="JavaLand">
+                        <h3 class="timeline-title">Java Memory Leaks: From Heap Dumps to Intelligent Diagnosis</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> JavaLand</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Rust, Germany 🇩🇪</span>
+                            <span><i class="fas fa-calendar"></i> Mar 3, 2027</span>
+                            <span><i class="fas fa-door-open"></i> Room Petit Paris</span>
                         </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-conference"><i class="fas fa-landmark"></i> Conference</span>
-                            <h3 class="event-title">Java Memory Leaks: From Heap Dumps to Intelligent Diagnosis</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>JavaLand</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Phantasialand, Brühl, Germany</span>
-                                </div>
-                                <div class="event-meta-item">
-                                    <i class="fas fa-calendar"></i>
-                                    <span>Mar 3, 2027</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://www.javaland.eu/" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
+                        <a class="timeline-link" href="https://www.javaland.eu/" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
                     </div>
-
-                    <!-- Event: Devoxx Morocco -->
-                    <div class="event-card" data-event-date="2026-11-05">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-conference"><i class="fas fa-microphone"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> Nov 2026</span>
-                        </div>
-                        <div class="event-card-banner event-card-banner-contain">
-                            <img src="https://live.staticflickr.com/65535/55649902075_df42b1974c_o.jpg" alt="Devoxx Morocco">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-conference"><i class="fas fa-landmark"></i> Conference</span>
-                            <h3 class="event-title">Finding Java Memory Leaks</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>Devoxx Morocco</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Casablanca, Morocco</span>
-                                </div>
-                                <div class="event-meta-item">
-                                    <i class="fas fa-calendar"></i>
-                                    <span>Nov 4-5, 2026</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://m.devoxx.com/events/dvma26/talks/3987/finding-java-memory-leaks" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Event 1 -->
-                    <div class="event-card" data-event-date="2026-08">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-meetup"><i class="fas fa-users"></i> Host</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> Aug 2026</span>
-                        </div>
-                        <div class="event-card-banner">
-                            <img src="https://secure.meetupstatic.com/photos/event/6/f/6/6/highres_535468518.webp?w=1080" alt="Understanding Azure Skills for Microsoft Foundry">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-meetup"><i class="fas fa-calendar-check"></i> Monthly Session</span>
-                            <h3 class="event-title">Understanding Azure Skills for Microsoft Foundry</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>Microsoft Foundry & Azure User Group</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Online</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://www.meetup.com/microsoft-foundry-azure-user-group/events/315937910/" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Event 2 -->
-                    <div class="event-card" data-event-date="2026-06">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-meetup"><i class="fas fa-users"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> June 2026</span>
-                        </div>
-                        <div class="event-card-banner">
-                            <img src="https://i3.ytimg.com/vi/LgaHu_WdQHo/maxresdefault.jpg" alt="Java Evolutions">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-conference"><i class="fas fa-tools"></i> Tools in Action</span>
-                            <h3 class="event-title">Finding Java Memory Leaks with Heap Dumps</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>Voxxed Days Luxembourg</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Casino 2000, Grand-Duchy of Luxembourg</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://m.devoxx.com/events/voxxedlu2026/talks/4539/details" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Event 3 -->
-                    <div class="event-card" data-event-date="2026-05">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-meetup"><i class="fas fa-users"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> May 2026</span>
-                        </div>
-                        <div class="event-card-banner">
-                            <img src="https://i3.ytimg.com/vi/jmPYCxFT6f4/maxresdefault.jpg" alt="BeJUG x Brussels JUG x Adesso">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-meetup"><i class="fas fa-calendar-check"></i> Monthly Session</span>
-                            <h3 class="event-title">Azure API Management as an AI Gateway for Microsoft Foundry</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>Microsoft Foundry & Azure User Group</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Rotterdam, Netherlands</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://www.meetup.com/microsoft-foundry-azure-user-group/events/314565261/" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Event 4 -->
-                    <div class="event-card" data-event-date="2026-03">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-meetup"><i class="fas fa-users"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> Mar 2026</span>
-                        </div>
-                        <div class="event-card-banner">
-                            <img src="https://secure.meetupstatic.com/photos/event/9/0/9/e/highres_533017022.webp?w=750" alt="BeJUG x Brussels JUG x Adesso">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-meetup"><i class="fas fa-handshake"></i> Meetup</span>
-                            <h3 class="event-title">Main Speaker: Finding Java Memory Leaks with Heap Dumps</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>BeJUG x BruJUG x Adesso</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Brussels, Belgium</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://www.meetup.com/belgian-java-user-group/events/313562655/" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Event 5 -->
-                    <div class="event-card" data-event-date="2024-12">
-                        <div class="event-card-header">
-                            <span class="event-type event-type-meetup"><i class="fas fa-users"></i> Speaker</span>
-                            <span class="event-date-badge"><i class="fas fa-calendar-alt"></i> Dec 2024</span>
-                        </div>
-                        <div class="event-card-banner">
-                            <img src="https://secure.meetupstatic.com/photos/event/3/2/4/2/600_524832866.webp?w=750" alt="Java Evolutions">
-                        </div>
-                        <div class="event-card-body">
-                            <span class="event-type event-type-meetup"><i class="fas fa-handshake"></i> Meetup</span>
-                            <h3 class="event-title">Java Evolutions with Badr Kacimi and Simon Ritter</h3>
-                            <div class="event-organizer">
-                                <i class="fas fa-building"></i>
-                                <span>Belgian Java User Group (BeJUG)</span>
-                            </div>
-                            <div class="event-meta">
-                                <div class="event-meta-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <span>Ghent, Belgium</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="event-card-footer">
-                            <a class="event-link" href="https://www.meetup.com/belgian-java-user-group/events/304395041/" target="_blank" rel="noopener noreferrer">
-                                View Event <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
+                    <img class="timeline-thumb" src="https://www.javaland.eu/fileadmin/DOAG/News-Bilder/2026-JL_Nachbericht_1000x750_web_2.jpg" alt="JavaLand" loading="lazy">
                 </div>
-            </div>
-            <div class="events-carousel-nav">
-                <button class="carousel-btn events-prev" id="eventsPrevBtn"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn events-next" id="eventsNextBtn"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2026-11-05">
+                <div class="timeline-date"><span class="t-month">Nov</span><span class="t-year">2026</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-landmark"></i> Conference</span>
+                        </div>
+                        <h3 class="timeline-title">Finding Java Memory Leaks</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> Devoxx Morocco</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Casablanca, Morocco 🇲🇦</span>
+                            <span><i class="fas fa-calendar"></i> Nov 4-5, 2026</span>
+                            <span><i class="fas fa-door-open"></i> Room Oud</span>
+                        </div>
+                        <a class="timeline-link" href="https://m.devoxx.com/events/dvma26/talks/3987/finding-java-memory-leaks" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://live.staticflickr.com/65535/55649902030_388de540ae_h.jpg" alt="Devoxx Morocco" loading="lazy" style="object-position: center 18%;">
+                </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2026-08">
+                <div class="timeline-date"><span class="t-month">Aug</span><span class="t-year">2026</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-host"><i class="fas fa-users"></i> Host</span>
+                            <span class="ev-cat"><i class="fas fa-calendar-check"></i> Monthly Session</span>
+                        </div>
+                        <h3 class="timeline-title">Understanding Azure Skills for Microsoft Foundry</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> Microsoft Foundry &amp; Azure User Group</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Online · <i class="fab fa-youtube" style="color:#ff0000"></i> YouTube</span>
+                        </div>
+                        <a class="timeline-link" href="https://www.meetup.com/microsoft-foundry-azure-user-group/events/315937910/" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://secure.meetupstatic.com/photos/event/6/f/6/6/highres_535468518.webp?w=1080" alt="Understanding Azure Skills for Microsoft Foundry" loading="lazy">
+                </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2026-06">
+                <div class="timeline-date"><span class="t-month">Jun</span><span class="t-year">2026</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-tools"></i> Tools in Action</span>
+                        </div>
+                        <h3 class="timeline-title">Finding Java Memory Leaks with Heap Dumps</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> Voxxed Days Luxembourg</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Casino 2000, Grand-Duchy of Luxembourg 🇱🇺</span>
+                        </div>
+                        <a class="timeline-link" href="https://m.devoxx.com/events/voxxedlu2026/talks/4539/details" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://live.staticflickr.com/65535/55360818928_e91256068b_k.jpg" alt="Voxxed Days Luxembourg" loading="lazy">
+                </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2026-05">
+                <div class="timeline-date"><span class="t-month">May</span><span class="t-year">2026</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-calendar-check"></i> Monthly Session</span>
+                        </div>
+                        <h3 class="timeline-title">Azure API Management as an AI Gateway for Microsoft Foundry</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> Microsoft Foundry &amp; Azure User Group</span>
+                            <span><i class="fab fa-youtube" style="color:#ff0000"></i> YouTube</span>
+                        </div>
+                        <a class="timeline-link" href="https://www.meetup.com/microsoft-foundry-azure-user-group/events/314565261/" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://secure.meetupstatic.com/photos/event/4/5/b/3/highres_534137843.webp" alt="Azure API Management as an AI Gateway" loading="lazy">
+                </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2026-03">
+                <div class="timeline-date"><span class="t-month">Mar</span><span class="t-year">2026</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-handshake"></i> Meetup</span>
+                        </div>
+                        <h3 class="timeline-title">Main Speaker: Finding Java Memory Leaks with Heap Dumps</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> BeJUG x BruJUG x Adesso</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Brussels, Belgium 🇧🇪</span>
+                        </div>
+                        <a class="timeline-link" href="https://www.meetup.com/belgian-java-user-group/events/313562655/" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://secure.meetupstatic.com/photos/event/8/5/2/5/highres_533374085.webp" alt="BeJUG x Brussels JUG x Adesso" loading="lazy">
+                </div>
+            </li>
+
+            <li class="timeline-item" data-event-date="2024-12">
+                <div class="timeline-date"><span class="t-month">Dec</span><span class="t-year">2024</span></div>
+                <div class="timeline-body">
+                    <div class="timeline-main">
+                        <div class="timeline-tags">
+                            <span class="ev-role ev-role-speaker"><i class="fas fa-microphone"></i> Speaker</span>
+                            <span class="ev-cat"><i class="fas fa-handshake"></i> Meetup</span>
+                        </div>
+                        <h3 class="timeline-title">Java Evolutions with Badr Kacimi and Simon Ritter</h3>
+                        <div class="timeline-meta">
+                            <span><i class="fas fa-building"></i> Belgian Java User Group (BeJUG)</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Ghent, Belgium 🇧🇪</span>
+                        </div>
+                        <a class="timeline-link" href="https://www.meetup.com/belgian-java-user-group/events/304395041/" target="_blank" rel="noopener noreferrer">More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <img class="timeline-thumb" src="https://secure.meetupstatic.com/photos/event/2/c/6/0/highres_525011360.webp" alt="Java Evolutions" loading="lazy">
+                </div>
+            </li>
+
+        </ol>
     </section>
 
     <section class="articles section" id="articles">
@@ -439,286 +323,129 @@
     </section>
 
     <section class="videos section" id="videos">
-        <h2 class="section-title">Live Sessions & Recording</h2>
+        <h2 class="section-title">Live Sessions &amp; Recording</h2>
         <span class="section-subtitle">Live and recorded talks and presentations in various platforms</span>
 
-        <div class="videos-carousel-wrapper">
-            <div class="videos-carousel">
-                <div class="videos-slider" id="videos-slider">
+        <div class="videos-layout">
 
-                <!-- Understanding Azure Skills for Microsoft Foundry -->
-                    <div class="video-card">
-                        <div class="video-card-thumbnail">
-                            <img src="https://img.youtube.com/vi/UbX-JaBqsRc/hqdefault.jpg" alt="YouTube Video" loading="lazy">
-                            <button class="video-play-btn" data-video-id="UbX-JaBqsRc" aria-label="Play video">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                        <div class="video-card-body">
-                            <h3 class="video-title">Understanding Azure Skills for Microsoft Foundry</h3>
-                            <div class="video-meta">
-                                <span class="video-channel"><i class="fab fa-youtube"></i> YouTube</span>
-                            </div>
-                        </div>
-                        <div class="video-card-footer">
-                            <a class="video-link" href="https://www.youtube.com/watch?v=UbX-JaBqsRc" target="_blank" rel="noopener noreferrer">
-                                Watch on YouTube <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                <!-- voxxed days video -->
-                    <div class="video-card">
-                        <div class="video-card-thumbnail">
-                            <img src="https://i3.ytimg.com/vi/LgaHu_WdQHo/maxresdefault.jpg" alt="YouTube Video" loading="lazy">
-                            <button class="video-play-btn" data-video-id="LgaHu_WdQHo" aria-label="Play video">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                        <div class="video-card-body">
-                            <h3 class="video-title">Identifier les fuites de mémoire Java avec des Heap Dumps</h3>
-                            <div class="video-meta">
-                                <span class="video-channel"><i class="fab fa-youtube"></i> YouTube</span>
-                            </div>
-                        </div>
-                        <div class="video-card-footer">
-                            <a class="video-link" href="https://www.youtube.com/watch?v=LgaHu_WdQHo" target="_blank" rel="noopener noreferrer">
-                                Watch on YouTube <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Video 1 -->
-                    <div class="video-card">
-                        <div class="video-card-thumbnail">
-                            <img src="https://img.youtube.com/vi/EgRRKSlI1wo/hqdefault.jpg" alt="YouTube Video" loading="lazy">
-                            <button class="video-play-btn" data-video-id="EgRRKSlI1wo" aria-label="Play video">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                        <div class="video-card-body">
-                            <h3 class="video-title">BruJUG: Finding Java Memory Leaks with Heap Dumps (JDK 25)</h3>
-                            <div class="video-meta">
-                                <span class="video-channel"><i class="fab fa-youtube"></i> YouTube</span>
-                            </div>
-                        </div>
-                        <div class="video-card-footer">
-                            <a class="video-link" href="https://www.youtube.com/watch?v=EgRRKSlI1wo" target="_blank" rel="noopener noreferrer">
-                                Watch on YouTube <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Video 2 -->
-                    <div class="video-card">
-                        <div class="video-card-thumbnail">
-                            <img src="https://secure.meetupstatic.com/photos/event/8/5/2/5/highres_533374085.webp" alt="YouTube Video" loading="lazy">
-                            <button class="video-play-btn" data-video-id="EgRRKSlI1wo" aria-label="Play video">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                        <div class="video-card-body">
-                            <h3 class="video-title">After Movie: Java Talks in Brussel</h3>
-                            <div class="video-meta">
-                                <span class="video-channel"><i class="fab fa-linkedin"></i> LinkedIn</span>
-                            </div>
-                        </div>
-                        <div class="video-card-footer">
-                            <a class="video-link" href="https://www.linkedin.com/posts/adesso-belgium_meetup-belgian-java-user-group-ugcPost-7444324314205683713-UVln/" target="_blank" rel="noopener noreferrer">
-                                Watch on LinkedIn <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Video 3 -->
-                    <div class="video-card">
-                        <div class="video-card-thumbnail">
-                            <img src="https://img.youtube.com/vi/jmPYCxFT6f4/hqdefault.jpg" alt="YouTube Video" loading="lazy">
-                            <button class="video-play-btn" data-video-id="jmPYCxFT6f4" aria-label="Play video">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                        <div class="video-card-body">
-                            <h3 class="video-title">Azure API Management as an AI Gateway for Microsoft Foundry</h3>
-                            <div class="video-meta">
-                                <span class="video-channel"><i class="fab fa-youtube"></i> YouTube</span>
-                            </div>
-                        </div>
-                        <div class="video-card-footer">
-                            <a class="video-link" href="https://www.youtube.com/watch?v=jmPYCxFT6f4" target="_blank" rel="noopener noreferrer">
-                                Watch on YouTube <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
+            <article class="video-featured">
+                <div class="video-thumb video-thumb-lg">
+                    <img src="https://i3.ytimg.com/vi/LgaHu_WdQHo/maxresdefault.jpg" alt="Identifier les fuites de mémoire Java avec des Heap Dumps" loading="lazy">
+                    <button class="video-play-btn" data-video-id="LgaHu_WdQHo" aria-label="Play video"><i class="fas fa-play"></i></button>
+                    <span class="video-platform video-platform-youtube"><i class="fab fa-youtube"></i> YouTube</span>
                 </div>
-            </div>
-            <div class="videos-carousel-nav">
-                <button class="carousel-btn videos-prev" id="videosPrevBtn"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn videos-next" id="videosNextBtn"><i class="fas fa-chevron-right"></i></button>
-            </div>
+                <div class="video-featured-info">
+                    <span class="video-kicker"><i class="fas fa-star"></i> Featured talk</span>
+                    <h3 class="video-featured-title">Identifier les fuites de mémoire Java avec des Heap Dumps</h3>
+                    <a class="video-watch" href="https://www.youtube.com/watch?v=LgaHu_WdQHo" target="_blank" rel="noopener noreferrer">Watch on YouTube <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </article>
+
+            <ul class="video-list">
+
+                <li class="video-row">
+                    <div class="video-thumb">
+                        <img src="https://img.youtube.com/vi/UbX-JaBqsRc/hqdefault.jpg" alt="Understanding Azure Skills for Microsoft Foundry" loading="lazy">
+                        <button class="video-play-btn" data-video-id="UbX-JaBqsRc" aria-label="Play video"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="video-row-info">
+                        <h4 class="video-row-title">Understanding Azure Skills for Microsoft Foundry</h4>
+                        <span class="video-platform video-platform-youtube"><i class="fab fa-youtube"></i> YouTube</span>
+                    </div>
+                    <a class="video-watch video-watch-sm" href="https://www.youtube.com/watch?v=UbX-JaBqsRc" target="_blank" rel="noopener noreferrer">Watch <i class="fas fa-external-link-alt"></i></a>
+                </li>
+
+                <li class="video-row">
+                    <div class="video-thumb">
+                        <img src="https://img.youtube.com/vi/EgRRKSlI1wo/hqdefault.jpg" alt="BruJUG: Finding Java Memory Leaks with Heap Dumps (JDK 25)" loading="lazy">
+                        <button class="video-play-btn" data-video-id="EgRRKSlI1wo" aria-label="Play video"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="video-row-info">
+                        <h4 class="video-row-title">BruJUG: Finding Java Memory Leaks with Heap Dumps (JDK 25)</h4>
+                        <span class="video-platform video-platform-youtube"><i class="fab fa-youtube"></i> YouTube</span>
+                    </div>
+                    <a class="video-watch video-watch-sm" href="https://www.youtube.com/watch?v=EgRRKSlI1wo" target="_blank" rel="noopener noreferrer">Watch <i class="fas fa-external-link-alt"></i></a>
+                </li>
+
+                <li class="video-row">
+                    <div class="video-thumb">
+                        <img src="https://secure.meetupstatic.com/photos/event/8/5/2/5/highres_533374085.webp" alt="After Movie: Java Talks in Brussel" loading="lazy">
+                        <button class="video-play-btn" data-video-id="EgRRKSlI1wo" aria-label="Play video"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="video-row-info">
+                        <h4 class="video-row-title">After Movie: Java Talks in Brussel</h4>
+                        <span class="video-platform video-platform-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</span>
+                    </div>
+                    <a class="video-watch video-watch-sm" href="https://www.linkedin.com/posts/adesso-belgium_meetup-belgian-java-user-group-ugcPost-7444324314205683713-UVln/" target="_blank" rel="noopener noreferrer">Watch <i class="fas fa-external-link-alt"></i></a>
+                </li>
+
+                <li class="video-row">
+                    <div class="video-thumb">
+                        <img src="https://img.youtube.com/vi/jmPYCxFT6f4/hqdefault.jpg" alt="Azure API Management as an AI Gateway for Microsoft Foundry" loading="lazy">
+                        <button class="video-play-btn" data-video-id="jmPYCxFT6f4" aria-label="Play video"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="video-row-info">
+                        <h4 class="video-row-title">Azure API Management as an AI Gateway for Microsoft Foundry</h4>
+                        <span class="video-platform video-platform-youtube"><i class="fab fa-youtube"></i> YouTube</span>
+                    </div>
+                    <a class="video-watch video-watch-sm" href="https://www.youtube.com/watch?v=jmPYCxFT6f4" target="_blank" rel="noopener noreferrer">Watch <i class="fas fa-external-link-alt"></i></a>
+                </li>
+
+            </ul>
         </div>
     </section>
 
     <section class="hobbies section" id="hobbies">
-        <h2 class="section-title">Personal Activities & Hobbies</h2>
+        <h2 class="section-title">Personal Activities &amp; Hobbies</h2>
         <span class="section-subtitle">Exploring my passions and interests beyond work</span>
 
-        <div class="hobbies-carousel-wrapper">
-            <div class="hobbies-carousel">
-                <div class="hobbies-slider" id="hobbies-slider">
+        <div class="hobby-bento">
 
-                    <!-- Hobby 1: Spotify -->
-                    <div class="hobby-card">
-                        <div class="hobby-card-header">
-                            <span class="hobby-type hobby-type-music"><i class="fab fa-spotify"></i> Music</span>
-                            <span class="hobby-badge"><i class="fas fa-headphones-alt"></i> Playlist</span>
-                        </div>
-                        <div class="hobby-card-banner">
-                            <img src="https://cdn.mos.cms.futurecdn.net/ivesYgUiSaZNiL93fzosBS-1200-80.jpg.webp" alt="Spotify Playlist">
-                        </div>
-                        <div class="hobby-card-body">
-                            <h3 class="hobby-title">My Spotify Playlists</h3>
-                            <div class="hobby-organizer">
-                                <i class="fab fa-spotify"></i>
-                                <span>Workout Mix🔥, Daily Repeat 🎧</span>
-                            </div>
-                            <div class="hobby-meta">
-                                <div class="hobby-meta-item">
-                                    <i class="fas fa-music"></i>
-                                    <span>Multi-Genre Favorites</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hobby-card-footer">
-                            <a class="hobby-link" href="https://open.spotify.com/user/7i751olh5qob8n4wqze3vspiv?si=BpTXuTC0RuaLqnYqtRv_6Q" target="_blank" rel="noopener noreferrer">
-                                Listen on Spotify <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Hobby 2: Quora -->
-                    <div class="hobby-card">
-                        <div class="hobby-card-header">
-                            <span class="hobby-type hobby-type-knowledge"><i class="fas fa-lightbulb"></i> Knowledge</span>
-                            <span class="hobby-badge"><i class="fas fa-question-circle"></i> Q&A</span>
-                        </div>
-                        <div class="hobby-card-banner">
-                            <img src="https://cdn.dribbble.com/userupload/43050547/file/original-a5180478e9eb32e2a09de1bf168bdb65.png" alt="Quora Profile">
-                        </div>
-                        <div class="hobby-card-body">
-                            <h3 class="hobby-title">Sharing Knowledge & Insights</h3>
-                            <div class="hobby-organizer">
-                                <i class="fas fa-lightbulb"></i>
-                                <span>39.3K content views, Since 2016</span>
-                            </div>
-                            <div class="hobby-meta">
-                                <div class="hobby-meta-item">
-                                    <i class="fas fa-brain"></i>
-                                    <span>Tech & Career Questions</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hobby-card-footer">
-                            <a class="hobby-link" href="https://www.quora.com/profile/Kacimi-Badr" target="_blank" rel="noopener noreferrer">
-                                Visit Quora <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Hobby 3: Behance -->
-                    <div class="hobby-card">
-                        <div class="hobby-card-header">
-                            <span class="hobby-type hobby-type-creative"><i class="fas fa-palette"></i> Creative</span>
-                            <span class="hobby-badge"><i class="fas fa-briefcase"></i> Portfolio</span>
-                        </div>
-                        <div class="hobby-card-banner">
-                            <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6c1fa555880565.5996e32f8d538.jpg" alt="Behance Portfolio">
-                        </div>
-                        <div class="hobby-card-body">
-                            <h3 class="hobby-title">Behance Portfolio</h3>
-                            <div class="hobby-organizer">
-                                <i class="fab fa-behance"></i>
-                                <span>Retired PS, After Effects professional</span>
-                            </div>
-                            <div class="hobby-meta">
-                                <div class="hobby-meta-item">
-                                    <i class="fas fa-paint-brush"></i>
-                                    <span>Ex INSEA TV Club Head of Technical Cell</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hobby-card-footer">
-                            <a class="hobby-link" href="https://www.behance.net/badrkacimi" target="_blank" rel="noopener noreferrer">
-                                View Portfolio <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Hobby 4: Gym & Fitness -->
-                    <div class="hobby-card">
-                        <div class="hobby-card-header">
-                            <span class="hobby-type hobby-type-fitness"><i class="fas fa-dumbbell"></i> Fitness</span>
-                            <span class="hobby-badge"><i class="fas fa-heart"></i> Wellness</span>
-                        </div>
-                        <div class="hobby-card-banner">
-                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=750&h=400&fit=crop" alt="Gym & Fitness">
-                        </div>
-                        <div class="hobby-card-body">
-                            <h3 class="hobby-title">Gym & Fitness Journey</h3>
-                            <div class="hobby-organizer">
-                                <i class="fas fa-running"></i>
-                                <span>Health & Wellness</span>
-                            </div>
-                            <div class="hobby-meta">
-                                <div class="hobby-meta-item">
-                                    <i class="fas fa-fire"></i>
-                                    <span>Regular Training Routine</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hobby-card-footer">
-                            <a class="hobby-link" href="#contact">
-                                Connect <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Hobby 5: Retired Otaku -->
-                    <div class="hobby-card">
-                        <div class="hobby-card-header">
-                            <span class="hobby-type hobby-type-anime"><i class="fas fa-video"></i> Entertainment</span>
-                            <span class="hobby-badge"><i class="fas fa-star"></i> Anime & Manga</span>
-                        </div>
-                        <div class="hobby-card-banner">
-                            <img src="https://culturehoney.s3.us-west-1.amazonaws.com/wp-content/uploads/2016/07/22001938/erased-anime.jpg" alt="Anime & Manga">
-                        </div>
-                        <div class="hobby-card-body">
-                            <h3 class="hobby-title">Retired Otaku</h3>
-                            <div class="hobby-organizer">
-                                <i class="fas fa-heart"></i>
-                                <span>Anime, Manga</span>
-                            </div>
-                            <div class="hobby-meta">
-                                <div class="hobby-meta-item">
-                                    <i class="fas fa-book"></i>
-                                    <span>Since 1999</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hobby-card-footer">
-                            <a class="hobby-link" href="#contact">
-                                Connect <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
+            <a class="hobby-tile hobby-tile-feature" href="https://www.quora.com/profile/Kacimi-Badr" target="_blank" rel="noopener noreferrer" style="background-image:url('https://cdn.dribbble.com/userupload/43050547/file/original-a5180478e9eb32e2a09de1bf168bdb65.png')">
+                <span class="hobby-tile-kicker"><i class="fas fa-lightbulb"></i> Knowledge</span>
+                <div class="hobby-tile-text">
+                    <h3 class="hobby-tile-title">Sharing Knowledge</h3>
+                    <p class="hobby-tile-desc">39.3K content views since 2016 — tech &amp; career Q&amp;A.</p>
+                    <span class="hobby-tile-cta">Visit Quora <i class="fas fa-arrow-right"></i></span>
                 </div>
-            </div>
-            <div class="hobbies-carousel-nav">
-                <button class="carousel-btn hobbies-prev" id="hobbiesPrevBtn"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn hobbies-next" id="hobbiesNextBtn"><i class="fas fa-chevron-right"></i></button>
-            </div>
+            </a>
+
+            <a class="hobby-tile hobby-tile-wide" href="https://open.spotify.com/user/7i751olh5qob8n4wqze3vspiv?si=BpTXuTC0RuaLqnYqtRv_6Q" target="_blank" rel="noopener noreferrer" style="background-image:url('https://cdn.mos.cms.futurecdn.net/ivesYgUiSaZNiL93fzosBS-1200-80.jpg.webp')">
+                <span class="hobby-tile-kicker"><i class="fab fa-spotify"></i> Music</span>
+                <div class="hobby-tile-text">
+                    <h3 class="hobby-tile-title">My Spotify Playlists</h3>
+                    <p class="hobby-tile-desc">Workout Mix 🔥, Daily Repeat 🎧 — multi-genre favorites.</p>
+                    <span class="hobby-tile-cta">Listen on Spotify <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a class="hobby-tile" href="https://www.behance.net/badrkacimi" target="_blank" rel="noopener noreferrer" style="background-image:url('https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6c1fa555880565.5996e32f8d538.jpg')">
+                <span class="hobby-tile-kicker"><i class="fas fa-palette"></i> Creative</span>
+                <div class="hobby-tile-text">
+                    <h3 class="hobby-tile-title">Behance Portfolio</h3>
+                    <p class="hobby-tile-desc">Retired Photoshop &amp; After Effects pro — ex-INSEA TV Club, Head of Technical Cell.</p>
+                    <span class="hobby-tile-cta">View portfolio <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a class="hobby-tile" href="#contact" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=750&amp;h=400&amp;fit=crop')">
+                <span class="hobby-tile-kicker"><i class="fas fa-dumbbell"></i> Fitness</span>
+                <div class="hobby-tile-text">
+                    <h3 class="hobby-tile-title">Gym &amp; Fitness</h3>
+                    <p class="hobby-tile-desc">Health &amp; wellness — a regular training routine.</p>
+                    <span class="hobby-tile-cta">Connect <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a class="hobby-tile hobby-tile-wide" href="#contact" style="background-image:url('https://culturehoney.s3.us-west-1.amazonaws.com/wp-content/uploads/2016/07/22001938/erased-anime.jpg')">
+                <span class="hobby-tile-kicker"><i class="fas fa-star"></i> Anime &amp; Manga</span>
+                <div class="hobby-tile-text">
+                    <h3 class="hobby-tile-title">Retired Otaku</h3>
+                    <p class="hobby-tile-desc">A lifelong love of anime &amp; manga since 1999.</p>
+                    <span class="hobby-tile-cta">Connect <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
         </div>
     </section>
 
@@ -726,136 +453,126 @@
         <h2 class="section-title">Certifications</h2>
         <span class="section-subtitle">Professional credentials and certificates</span>
 
-        <div class="certs-carousel-wrapper">
-            <div class="certs-carousel">
-                <div class="certs-slider" id="certs-slider">
+        <div class="creds">
 
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.oracle.com/a/ocom/img/oracle-logo.svg" alt="Oracle">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Oracle Fusion AI Agent Studio Associate - Rel 1</h3>
-                            <span class="cert-domain cert-domain-ai"><i class="fas fa-brain"></i> AI</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Oracle</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Jan 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://images.credly.com/images/8b943c4b-c186-4e9f-84aa-004322b76eed/image.png" alt="AXELOS">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">ITIL® V4 IT Service Management</h3>
-                            <span class="cert-domain cert-domain-management"><i class="fas fa-cogs"></i> IT Management</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> AXELOS Global Best Practice</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Nov 2025</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.google.com/s2/favicons?sz=128&domain=capgemini.com" alt="Capgemini Institut">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Global Banking - L1</h3>
-                            <span class="cert-domain cert-domain-finance"><i class="fas fa-money-bill-wave"></i> Finance</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Capgemini Institut</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Oct 2024</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.google.com/s2/favicons?sz=128&domain=capgemini.com" alt="Capgemini Institut">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Certified Architect - L1</h3>
-                            <span class="cert-domain cert-domain-architecture"><i class="fas fa-drafting-compass"></i> Architecture</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Capgemini Institut</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Apr 2025</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://img.icons8.com/color/480/google-logo.png" alt="Google">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Google Project Management: Professional Certificate</h3>
-                            <span class="cert-domain cert-domain-project"><i class="fas fa-tasks"></i> Project Management</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Google</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Jan 2024</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.google.com/s2/favicons?sz=128&domain=linuxfoundation.org" alt="The Linux Foundation">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Certified Kubernetes Administrator (CKA)</h3>
-                            <span class="cert-domain cert-domain-cloud"><i class="fas fa-server"></i> Cloud &amp; DevOps</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> The Linux Foundation</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Sep 2024</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.oracle.com/a/ocom/img/oracle-logo.svg" alt="Oracle">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Oracle Cloud Infrastructure Generative AI Certified Professional</h3>
-                            <span class="cert-domain cert-domain-ai"><i class="fas fa-brain"></i> AI</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Oracle</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Jun 2024</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.google.com/s2/favicons?sz=128&domain=aws.amazon.com" alt="Amazon Web Services">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">AWS Certified Developer – Associate</h3>
-                            <span class="cert-domain cert-domain-cloud"><i class="fas fa-server"></i> Cloud &amp; DevOps</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Amazon Web Services (AWS)</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Feb 2023</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://www.google.com/s2/favicons?sz=128&domain=certiprof.com" alt="Certiprof">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Scrum Foundation Certificate (SFC)</h3>
-                            <span class="cert-domain cert-domain-agile"><i class="fas fa-sync-alt"></i> Agile</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Certiprof</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Jul 2022</p>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo">
-                            <img src="https://img.icons8.com/color/480/google-logo.png" alt="Google">
-                        </div>
-                        <div class="cert-body">
-                            <h3 class="cert-title">Google Ads Certifications</h3>
-                            <span class="cert-domain cert-domain-marketing"><i class="fas fa-bullhorn"></i> Marketing</span>
-                            <p class="cert-issuer"><i class="fas fa-building"></i> Google Ads (Google Partner)</p>
-                            <p class="cert-date"><i class="fas fa-calendar-alt"></i> Issued Nov 2016 &middot; Expired Nov 2018</p>
-                        </div>
-                    </div>
-
-                </div>
+            <div class="cred-group is-open" style="--chip-accent:#7c3aed">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-brain"></i> AI <span class="cred-count">7</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.oracle.com/a/ocom/img/oracle-logo.svg" alt="Oracle" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Oracle Fusion AI Agent Studio Associate - Rel 1</span><span class="cred-issuer">Oracle</span></div>
+                        <span class="cred-date">Jan 2026</span>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.oracle.com/a/ocom/img/oracle-logo.svg" alt="Oracle" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Oracle Cloud Infrastructure Generative AI Certified Professional</span><span class="cred-issuer">Oracle</span></div>
+                        <span class="cred-date">Jun 2024</span>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=anthropic.com" alt="Anthropic" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Claude Certified Architect - Foundations</span><span class="cred-issuer">Anthropic</span></div>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=anthropic.com" alt="Anthropic" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Claude Certified Developer &amp; Associate - Foundations</span><span class="cred-issuer">Anthropic</span></div>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=anthropic.com" alt="Anthropic" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Claude Partner Badge - Claude Code</span><span class="cred-issuer">Anthropic</span></div>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=openai.com" alt="OpenAI" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Codex Solutions Practitioner</span><span class="cred-issuer">OpenAI</span></div>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=openai.com" alt="OpenAI" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Codex Deployment Practitioner</span><span class="cred-issuer">OpenAI</span></div>
+                    </li>
+                </ul>
             </div>
-            <div class="certs-carousel-nav">
-                <button class="carousel-btn certs-prev" id="certsPrevBtn"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn certs-next" id="certsNextBtn"><i class="fas fa-chevron-right"></i></button>
+
+            <div class="cred-group is-open" style="--chip-accent:#0891b2">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-server"></i> Cloud &amp; DevOps <span class="cred-count">2</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=linuxfoundation.org" alt="The Linux Foundation" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Certified Kubernetes Administrator (CKA)</span><span class="cred-issuer">The Linux Foundation</span></div>
+                        <span class="cred-date">Sep 2024</span>
+                    </li>
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=aws.amazon.com" alt="Amazon Web Services" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">AWS Certified Developer – Associate</span><span class="cred-issuer">Amazon Web Services (AWS)</span></div>
+                        <span class="cred-date">Feb 2023</span>
+                    </li>
+                </ul>
             </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#2563eb">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-drafting-compass"></i> Architecture <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=capgemini.com" alt="Capgemini Institut" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Certified Architect - L1</span><span class="cred-issuer">Capgemini Institut</span></div>
+                        <span class="cred-date">Apr 2025</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#ea580c">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-tasks"></i> Project Management <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://img.icons8.com/color/480/google-logo.png" alt="Google" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Google Project Management: Professional Certificate</span><span class="cred-issuer">Google</span></div>
+                        <span class="cred-date">Jan 2024</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#16a34a">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-sync-alt"></i> Agile <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=certiprof.com" alt="Certiprof" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Scrum Foundation Certificate (SFC)</span><span class="cred-issuer">Certiprof</span></div>
+                        <span class="cred-date">Jul 2022</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#0f766e">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-cogs"></i> IT Management <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://images.credly.com/images/8b943c4b-c186-4e9f-84aa-004322b76eed/image.png" alt="AXELOS" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">ITIL® V4 IT Service Management</span><span class="cred-issuer">AXELOS Global Best Practice</span></div>
+                        <span class="cred-date">Nov 2025</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#ca8a04">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-money-bill-wave"></i> Finance <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://www.google.com/s2/favicons?sz=128&domain=capgemini.com" alt="Capgemini Institut" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Global Banking - L1</span><span class="cred-issuer">Capgemini Institut</span></div>
+                        <span class="cred-date">Oct 2024</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cred-group is-open" style="--chip-accent:#db2777">
+                <button class="cred-group-toggle" aria-expanded="true"><i class="fas fa-bullhorn"></i> Marketing <span class="cred-count">1</span><i class="cred-chevron fas fa-chevron-down" aria-hidden="true"></i></button>
+                <ul class="cred-list">
+                    <li class="cred-row">
+                        <span class="cred-logo"><img src="https://img.icons8.com/color/480/google-logo.png" alt="Google" loading="lazy"></span>
+                        <div class="cred-main"><span class="cred-name">Google Ads Certifications</span><span class="cred-issuer">Google Ads (Google Partner)</span></div>
+                        <span class="cred-date">Nov 2016 <span class="cred-status cred-status-expired">Expired 2018</span></span>
+                    </li>
+                </ul>
+            </div>
+
         </div>
     </section>
 

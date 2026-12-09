@@ -28,190 +28,24 @@ navLink.forEach((n) => n.addEventListener("click", linkAction))
 
 
 
-const startOnePassAutoScroll = (carousel, duration = 18000, delay = 2000) => {
-  if (!carousel) return
-  const maxScroll = carousel.scrollWidth - carousel.clientWidth
-  if (maxScroll <= 0) return
-
-  let startTime = null
-  let rafId = null
-  let isAutoScrolling = true
-
-  const stop = () => {
-    isAutoScrolling = false
-  }
-
-  const animate = (timestamp) => {
-    if (!startTime) startTime = timestamp
-    const elapsed = timestamp - startTime
-    const progress = Math.min(elapsed / duration, 1)
-    carousel.scrollLeft = Math.round(maxScroll * progress)
-
-    if (progress < 1 && isAutoScrolling) {
-      rafId = requestAnimationFrame(animate)
-    }
-  }
-
-  setTimeout(() => {
-    rafId = requestAnimationFrame(animate)
-  }, delay)
-
-  return stop
-}
-
-/* Make a carousel easy to navigate with the mouse:
-   - click-and-drag to scroll (matches the grab cursor on cards)
-   - vertical mouse wheel scrolls the row horizontally, releasing to the
-     page once the row reaches either end
-   Touch devices keep their native horizontal scrolling. */
-const enableCarouselNav = (carousel, onInteract) => {
-  if (!carousel) return
-
-  let isDown = false
-  let startX = 0
-  let startScroll = 0
-  let moved = false
-
-  carousel.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return
-    isDown = true
-    moved = false
-    startX = e.clientX
-    startScroll = carousel.scrollLeft
-    carousel.classList.add("is-dragging")
-    if (onInteract) onInteract()
-  })
-
-  carousel.addEventListener("pointermove", (e) => {
-    if (!isDown) return
-    const dx = e.clientX - startX
-    if (Math.abs(dx) > 4) moved = true
-    carousel.scrollLeft = startScroll - dx
-  })
-
-  const endDrag = () => {
-    if (!isDown) return
-    isDown = false
-    carousel.classList.remove("is-dragging")
-  }
-  carousel.addEventListener("pointerup", endDrag)
-  carousel.addEventListener("pointerleave", endDrag)
-  carousel.addEventListener("pointercancel", endDrag)
-
-  // Swallow the click that fires right after a real drag so card links
-  // aren't triggered accidentally
-  carousel.addEventListener("click", (e) => {
-    if (moved) {
-      e.preventDefault()
-      e.stopPropagation()
-      moved = false
-    }
-  }, true)
-
-  // Stop the browser's native image/link drag ghost while dragging
-  carousel.addEventListener("dragstart", (e) => e.preventDefault())
-
-  carousel.addEventListener("wheel", (e) => {
-    if (e.deltaY === 0) return
-    const atStart = carousel.scrollLeft <= 0
-    const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1
-    if ((e.deltaY > 0 && atEnd) || (e.deltaY < 0 && atStart)) return
-    carousel.scrollLeft += e.deltaY
-    e.preventDefault()
-    if (onInteract) onInteract()
-  }, { passive: false })
-}
-
-/* Auto-tag events as Past / Upcoming */
-document.querySelectorAll(".event-card[data-event-date]").forEach(card => {
-  const raw = card.getAttribute("data-event-date")
+/* Auto-tag timeline events as Past / Upcoming */
+document.querySelectorAll(".timeline-item[data-event-date]").forEach(item => {
+  const raw = item.getAttribute("data-event-date")
   if (!raw) return
   const [year, month, day] = raw.split("-").map(Number)
   const now = new Date()
   // With a day (YYYY-MM-DD) the event ends at the end of that day; otherwise the last day of the month
   const eventEnd = day ? new Date(year, month - 1, day, 23, 59, 59) : new Date(year, month, 0, 23, 59, 59)
   const isPast = now > eventEnd
-  const badge = document.createElement("span")
-  badge.className = isPast ? "event-status event-status-past" : "event-status event-status-upcoming"
-  badge.textContent = isPast ? "Past" : "Upcoming"
-  card.querySelector(".event-card-header").appendChild(badge)
+  item.classList.add(isPast ? "is-past" : "is-upcoming")
+  const tags = item.querySelector(".timeline-tags")
+  if (tags) {
+    const badge = document.createElement("span")
+    badge.className = isPast ? "ev-status ev-status-past" : "ev-status ev-status-upcoming"
+    badge.textContent = isPast ? "Past" : "Upcoming"
+    tags.appendChild(badge)
+  }
 })
-
-/* Events Carousel Navigation */
-const eventsPrevBtn = document.getElementById("eventsPrevBtn")
-const eventsNextBtn = document.getElementById("eventsNextBtn")
-const eventsCarousel = document.querySelector(".events-carousel")
-const eventsSlider = document.querySelector(".events-slider")
-
-if (eventsPrevBtn && eventsNextBtn && eventsCarousel && eventsSlider) {
-  const eventCardWidth = 360
-  const eventGap = 32
-  const eventScrollAmount = eventCardWidth + eventGap
-
-  const stopAutoScroll = startOnePassAutoScroll(eventsCarousel)
-  enableCarouselNav(eventsCarousel, stopAutoScroll)
-
-  eventsPrevBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    eventsCarousel.scrollBy({ left: -eventScrollAmount, behavior: "smooth" })
-  })
-
-  eventsNextBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    eventsCarousel.scrollBy({ left: eventScrollAmount, behavior: "smooth" })
-  })
-}
-
-/* Videos Carousel Navigation (autoplay + infinite reset) */
-const videosPrevBtn = document.getElementById("videosPrevBtn")
-const videosNextBtn = document.getElementById("videosNextBtn")
-const videosCarousel = document.querySelector(".videos-carousel")
-const videosSlider = document.querySelector(".videos-slider")
-
-if (videosPrevBtn && videosNextBtn && videosCarousel && videosSlider) {
-  const videoCardWidth = 360
-  const videoGap = 32
-  const videoScrollAmount = videoCardWidth + videoGap
-
-  let autoIntervalId = null
-
-  const startAuto = (interval = 3500) => {
-    if (autoIntervalId) clearInterval(autoIntervalId)
-    autoIntervalId = setInterval(() => {
-      // If we're at (or near) the end of the duplicated slider, jump back to start
-      if (videosCarousel.scrollLeft + videosCarousel.clientWidth >= videosSlider.scrollWidth - 10) {
-        videosCarousel.scrollLeft = 0
-      } else {
-        videosCarousel.scrollBy({ left: videoScrollAmount, behavior: "smooth" })
-      }
-    }, interval)
-  }
-
-  const stopAuto = () => {
-    if (autoIntervalId) {
-      clearInterval(autoIntervalId)
-      autoIntervalId = null
-    }
-  }
-
-  videosPrevBtn.addEventListener("click", () => {
-    stopAuto()
-    videosCarousel.scrollBy({ left: -videoScrollAmount, behavior: "smooth" })
-  })
-
-  videosNextBtn.addEventListener("click", () => {
-    stopAuto()
-    videosCarousel.scrollBy({ left: videoScrollAmount, behavior: "smooth" })
-  })
-
-  videosCarousel.addEventListener("mouseenter", stopAuto)
-  videosCarousel.addEventListener("mouseleave", () => startAuto(3500))
-
-  enableCarouselNav(videosCarousel, stopAuto)
-
-  // Start autoplay
-  startAuto(3500)
-}
 
 /* Video play button — embed YouTube iframe on click */
 document.querySelectorAll(".video-play-btn").forEach(btn => {
@@ -219,82 +53,43 @@ document.querySelectorAll(".video-play-btn").forEach(btn => {
     e.preventDefault()
     const videoId = btn.getAttribute("data-video-id")
     if (!videoId) return
-    const thumbnail = btn.closest(".video-card-thumbnail")
-    thumbnail.classList.add("playing")
-    thumbnail.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="YouTube video"></iframe>'
+    const thumb = btn.closest(".video-thumb")
+    if (!thumb) return
+    thumb.classList.add("playing")
+    thumb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="YouTube video"></iframe>'
   })
 })
 
-/* Certifications Carousel Navigation */
-const certsPrevBtn = document.getElementById("certsPrevBtn")
-const certsNextBtn = document.getElementById("certsNextBtn")
-const certsCarousel = document.querySelector(".certs-carousel")
-const certsSlider = document.querySelector(".certs-slider")
-
-if (certsPrevBtn && certsNextBtn && certsCarousel && certsSlider) {
-  const certCardWidth = 300
-  const certGap = 32
-  const certScrollAmount = certCardWidth + certGap
-
-  const stopAutoScroll = startOnePassAutoScroll(certsCarousel, 16000)
-  enableCarouselNav(certsCarousel, stopAutoScroll)
-
-  certsPrevBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    certsCarousel.scrollBy({ left: -certScrollAmount, behavior: "smooth" })
-  })
-
-  certsNextBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    certsCarousel.scrollBy({ left: certScrollAmount, behavior: "smooth" })
-  })
-}
-
-/* Hobbies Carousel Navigation */
-const hobbiesPrevBtn = document.getElementById("hobbiesPrevBtn")
-const hobbiesNextBtn = document.getElementById("hobbiesNextBtn")
-const hobbiesCarousel = document.querySelector(".hobbies-carousel")
-const hobbiesSlider = document.querySelector(".hobbies-slider")
-
-if (hobbiesPrevBtn && hobbiesNextBtn && hobbiesCarousel && hobbiesSlider) {
-  const hobbyCardWidth = 360
-  const hobbyGap = 32
-  const hobbyScrollAmount = hobbyCardWidth + hobbyGap
-
-  const stopAutoScroll = startOnePassAutoScroll(hobbiesCarousel, 18000)
-  enableCarouselNav(hobbiesCarousel, stopAutoScroll)
-
-  hobbiesPrevBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    hobbiesCarousel.scrollBy({ left: -hobbyScrollAmount, behavior: "smooth" })
-  })
-
-  hobbiesNextBtn.addEventListener("click", () => {
-    stopAutoScroll()
-    hobbiesCarousel.scrollBy({ left: hobbyScrollAmount, behavior: "smooth" })
-  })
-}
-
-/* Community grid — staggered reveal when scrolled into view */
-const communityGrid = document.getElementById("community-grid")
-if (communityGrid) {
-  const chips = communityGrid.querySelectorAll(".community-chip")
+/* Community logo wall — staggered reveal when scrolled into view */
+const communityWall = document.getElementById("community-wall")
+if (communityWall) {
+  const items = communityWall.querySelectorAll(".community-logo-item")
   if ("IntersectionObserver" in window) {
     const communityObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return
-        const chip = entry.target
-        const idx = Array.prototype.indexOf.call(chips, chip)
-        chip.style.transitionDelay = (idx * 80) + "ms"
-        chip.classList.add("is-visible")
-        observer.unobserve(chip)
+        const item = entry.target
+        const idx = Array.prototype.indexOf.call(items, item)
+        item.style.transitionDelay = (idx * 70) + "ms"
+        item.classList.add("is-visible")
+        observer.unobserve(item)
       })
     }, { threshold: 0.2 })
-    chips.forEach(chip => communityObserver.observe(chip))
+    items.forEach(item => communityObserver.observe(item))
   } else {
-    chips.forEach(chip => chip.classList.add("is-visible"))
+    items.forEach(item => item.classList.add("is-visible"))
   }
 }
+
+/* Certifications — collapsible groups (accordion) */
+document.querySelectorAll(".cred-group-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const group = btn.closest(".cred-group")
+    if (!group) return
+    const open = group.classList.toggle("is-open")
+    btn.setAttribute("aria-expanded", open ? "true" : "false")
+  })
+})
 
 /* Scroll sections (active link) */
 const sections = document.querySelectorAll("section[id]")
