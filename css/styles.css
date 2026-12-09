@@ -2525,11 +2525,18 @@ body.dark-theme .home-container .home-content .home-data-title {
          column-gap: 1rem;
   }
   .nav .nav-list .nav-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
     font-size: var(--small-font-size);
     font-weight: var(--font-medium);
     white-space: nowrap;
   }
-  .nav .nav-link-icon,
+  .nav .nav-list .nav-link-icon {
+    font-size: 1rem;
+    color: var(--accent-color);
+  }
   .nav .nav-close,
   .nav .nav-toggle {
     display: none;
@@ -2841,6 +2848,160 @@ body.dark-theme .home-container .home-content .home-data-title {
 .dark-theme .hobby-card:hover,
 .dark-theme .medium-article-card:hover {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 50px rgba(20, 184, 166, 0.28), 0 10px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* Drag-to-scroll affordance for carousels */
+.events-carousel,
+.videos-carousel,
+.certs-carousel,
+.hobbies-carousel {
+  cursor: grab;
+}
+
+.events-carousel.is-dragging,
+.videos-carousel.is-dragging,
+.certs-carousel.is-dragging,
+.hobbies-carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-behavior: auto;
+}
+
+.events-carousel.is-dragging *,
+.videos-carousel.is-dragging *,
+.certs-carousel.is-dragging *,
+.hobbies-carousel.is-dragging * {
+  cursor: grabbing !important;
+}
+
+/* ============================================================
+   Community involvement — animated logo grid
+   ============================================================ */
+.community-intro {
+  text-align: center;
+}
+
+.community-lead {
+  max-width: 720px;
+  margin: 0 auto 1.75rem;
+  color: var(--title-color);
+  font-weight: var(--font-medium);
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 1rem;
+}
+
+.community-chip {
+  --chip-accent: var(--accent-color);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.35rem 1rem 1.15rem;
+  background: var(--container-color);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(15, 58, 125, 0.06);
+  overflow: hidden;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.community-chip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.community-chip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--chip-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.community-chip:hover {
+  transform: translateY(-8px);
+  border-color: var(--chip-accent);
+  box-shadow: 0 16px 34px rgba(15, 58, 125, 0.14);
+}
+
+.community-chip:hover::before {
+  transform: scaleX(1);
+}
+
+.community-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(22, 160, 133, 0.12);
+  background: color-mix(in srgb, var(--chip-accent) 14%, transparent);
+  color: var(--chip-accent);
+  font-size: 1.65rem;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.community-chip:hover .community-logo {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.community-logo-ms {
+  background: transparent;
+}
+
+.community-logo svg {
+  width: 30px;
+  height: 30px;
+}
+
+.community-name {
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+  font-size: var(--normal-font-size);
+  line-height: 1.25;
+}
+
+.community-role {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.dark-theme .community-chip {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.dark-theme .community-chip:hover {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-chip {
+    opacity: 1;
+    transform: none;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  .community-chip:hover {
+    transform: none;
+  }
+
+  .community-chip:hover .community-logo {
+    transform: none;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map */
