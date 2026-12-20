@@ -233,6 +233,17 @@ img {
 
             &-description {
                 margin-bottom: var(--mb-2);
+                font-size: 1.125rem;
+
+                /* The tagline is a run of roles ("Tech Writer | Keynote Speaker | ..."): 1.125rem keeps the first two on one
+                   line in the desktop text column, and a line only ever wraps between roles, never inside one */
+                .home-role {
+                    white-space: nowrap;
+                }
+
+                @media screen and (max-width: 350px) {
+                    font-size: 1rem;
+                }
             }
         }
     }
@@ -566,8 +577,9 @@ img {
 
 }
 
-/* Nav-menu (medium devices) */
-@media screen and (max-width: 768px) {
+/* Nav-menu (medium devices) — 767.98px so it no longer overlaps the 768px+ desktop header,
+   which left iPad-portrait (768px) with no navigation at all */
+@media screen and (max-width: 767.98px) {
     .nav-menu {
         position: fixed;
         width: 100%;
@@ -1811,3 +1823,754 @@ img {
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* ============================================================
+   Mobile refinements (phones & small tablets)
+   Every rule below sits inside a max-width media query (the tablet-nav
+   rule is capped at 899.98px), so layouts from 900px up are not
+   affected by this block.
+   ============================================================ */
+
+/* ---------- Tablets in portrait (768px - 899px) ----------
+   The full top nav (7 links with icons) is ~870px wide, so below ~900px it ran off the right edge
+   and clipped "Contact" and the theme toggle. Dropping the small link icons makes it fit. */
+@media screen and (min-width: 768px) and (max-width: 899.98px) {
+  .nav .nav-list .nav-link-icon {
+    display: none;
+  }
+}
+
+/* ---------- Phones & small tablets: below 768px ---------- */
+@media screen and (max-width: 767.98px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Hero photo: the base rule fills the SVG mask with url(#blobGradient), which does
+     not exist in the page, so the mask is empty and the profile photo is hidden.
+     Use the same fill the 768px+ rules already use. */
+  .home-container .home-content .home-img .home-blob {
+    fill: var(--accent-color);
+  }
+
+  /* Vertical rhythm + side gutters (these sections had none, so content touched the screen edges) */
+  .section {
+    padding-bottom: 3rem;
+  }
+
+  .section-title {
+    margin-bottom: var(--mb-0-5);
+  }
+
+  .section-subtitle {
+    margin-bottom: var(--mb-2);
+  }
+
+  .section-title,
+  .section-subtitle {
+    padding-left: var(--mb-1-5);
+    padding-right: var(--mb-1-5);
+    text-wrap: balance;
+  }
+
+  .timeline,
+  .videos-layout,
+  .hobby-bento,
+  .creds {
+    padding-left: var(--mb-1-5);
+    padding-right: var(--mb-1-5);
+  }
+
+  /* The 100vw + negative-margin breakout is only needed on desktop. On phones it overflowed by 24px
+     at <= 350px (a later .container rule overrode the negative margin), which made small phones zoom out. */
+  .articles-grid-wrapper {
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 var(--mb-1-5) 1.5rem;
+  }
+
+  .articles-grid {
+    gap: 1.5rem;
+  }
+
+  .medium-banner {
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    padding: 1rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  /* Bottom navigation sheet: tighter columns, and centre the 7th link instead of stranding it left */
+  .header .nav-list {
+    gap: 1.5rem 1rem;
+  }
+
+  .header .nav-list .nav-item:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+
+  /* Community wall: 2 x 2 instead of four tall full-width cards */
+  .section-intro {
+    padding: 1rem 0.75rem 1.1rem;
+  }
+
+  .community-lead {
+    margin-bottom: 1.25rem;
+  }
+
+  .community-wall {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .community-logo-item {
+    gap: 0.4rem;
+    padding: 1rem 0.5rem 0.9rem;
+  }
+
+  .community-wall .community-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+  }
+
+  .community-wall .community-logo img,
+  .community-wall .community-logo svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Speaking & events timeline: date above the card, badges in the flow (they were absolutely
+     positioned and sat on top of the meta lines and the "More" button) */
+  .timeline {
+    gap: 1.75rem;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .timeline-date {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: 0;
+  }
+
+  .timeline-date::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-left: 0.35rem;
+    background: var(--border-color);
+  }
+
+  .t-month,
+  .t-year {
+    font-size: var(--small-font-size);
+  }
+
+  .t-month {
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-body {
+    min-height: 210px;
+    padding: 1.1rem;
+  }
+
+  .timeline-body::before {
+    background: linear-gradient(180deg, rgba(10, 15, 30, 0.4) 0%, rgba(10, 15, 30, 0.72) 42%, rgba(10, 15, 30, 0.93) 100%);
+  }
+
+  .timeline-tags {
+    position: static;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    margin: 0 0 0.65rem;
+  }
+
+  .ev-role,
+  .ev-cat,
+  .ev-status {
+    padding: 0.18rem 0.55rem;
+    font-size: 0.6875rem;
+  }
+
+  .timeline-title {
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-meta {
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .timeline-meta span {
+    align-items: flex-start;
+  }
+
+  .timeline-meta i {
+    margin-top: 0.22rem;
+  }
+
+  /* Videos: compact rows (thumbnail | title + platform + Watch) instead of the button dropping to its own line */
+  .videos-layout {
+    gap: 1.5rem;
+  }
+
+  .video-featured-title {
+    margin-bottom: 0.75rem;
+    font-size: var(--h3-font-size);
+  }
+
+  .video-list {
+    gap: 1.1rem;
+  }
+
+  .video-row {
+    grid-template-columns: 7.25rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb title title"
+      "thumb platform watch";
+    column-gap: 0.85rem;
+    row-gap: 0.4rem;
+    align-items: start;
+  }
+
+  .video-row .video-thumb {
+    grid-area: thumb;
+  }
+
+  .video-row-info {
+    display: contents;
+  }
+
+  .video-row-title {
+    grid-area: title;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .video-row .video-platform {
+    grid-area: platform;
+    align-self: center;
+  }
+
+  .video-row .video-watch-sm {
+    grid-area: watch;
+    justify-self: end;
+    align-self: center;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .video-row .video-play-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  /* Hobbies: let tiles grow instead of clipping text, and keep text clear of the top-left chip */
+  .hobby-bento {
+    grid-auto-rows: minmax(185px, auto);
+    gap: 0.9rem;
+  }
+
+  .hobby-tile {
+    padding: 3.4rem 1.1rem 1.1rem;
+  }
+
+  /* Certifications: one column (the 330px minimum forced horizontal overflow on 320px phones) */
+  .creds {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Contact: aligned info cards, and 16px inputs so iOS Safari does not zoom the page on focus */
+  .contact-container {
+    row-gap: 1.75rem;
+  }
+
+  .contact-container .contact-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .contact-container .contact-information {
+    margin-bottom: 0;
+    padding: 0.9rem 1.1rem;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+  }
+
+  .contact-container .contact-information .contact-icon {
+    flex: 0 0 2.25rem;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .contact-container .contact-information .contact-subtitle {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-container .contact-content .contact-input {
+    font-size: 1rem;
+  }
+
+  /* Floating controls sit above the bottom nav bar */
+  .scrollup {
+    right: 1rem;
+  }
+
+  .show-scroll {
+    right: 1rem;
+    bottom: calc(var(--header-height) + 1.25rem);
+  }
+
+  .toast-container {
+    right: 1rem;
+    bottom: calc(var(--header-height) + 1rem);
+  }
+}
+
+/* ---------- Phones in portrait: below 568px ---------- */
+@media screen and (max-width: 567.98px) {
+  /* Hero: photo, name and call-to-action first; social icons as one row underneath
+     (they were a 350px-tall column that pushed the name and photo off the first screen) */
+  .home-container .home-content {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 1.25rem;
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+
+  .home-container .home-content .home-img {
+    order: 1;
+  }
+
+  .home-container .home-content .home-img .home-blob {
+    display: block;
+    width: min(15rem, 68vw);
+    margin: 0 auto;
+  }
+
+  .home-container .home-content .home-data {
+    order: 2;
+    grid-column: 1;
+  }
+
+  .home-container .home-content .home-data-description {
+    margin-bottom: 1.5rem;
+  }
+
+  .home-container .home-content .home-social {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .home-container .home-content .home-social-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.15rem;
+  }
+
+  .home-container .home-content .home-social-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .contact-form .contact-button .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-container {
+    row-gap: 2rem;
+  }
+
+  .footer-container .footer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+}
+
+/* ---------- Certification rows on narrow phones: date sits under the issuer, no dead gap ---------- */
+@media screen and (max-width: 420px) {
+  .cred-row {
+    align-items: start;
+    row-gap: 0.1rem;
+  }
+
+  .cred-logo {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------- Very small phones (320px class) ---------- */
+@media screen and (max-width: 350px) {
+  .home-container .home-content .home-social {
+    gap: 0.4rem;
+  }
+
+  .home-container .home-content .home-social-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+
+  .home-container .home-content .home-social-icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .video-row {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    column-gap: 0.7rem;
+  }
+
+  .video-row .video-watch-sm {
+    padding: 0.3rem 0.55rem;
+  }
+}
+
+/* ---------- Touch screens: hover lifts would stick after a tap ---------- */
+@media (hover: none) and (max-width: 767.98px) {
+  .medium-article-card:hover,
+  .timeline-body:hover,
+  .hobby-tile:hover,
+  .community-logo-item:hover,
+  .cred-row:hover,
+  .medium-banner:hover,
+  .video-watch:hover {
+    transform: none;
+  }
+
+  .medium-article-card:hover .medium-article-image img,
+  .timeline-body:hover .timeline-thumb,
+  .video-thumb:hover img {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Hobby list pages: anime.html, movies.html, games.html
+   Slim header, title block, page switcher and the list cards.
+   To add an entry, copy one <li class="hobby-list-item"> line.
+   ============================================================ */
+
+/* Header: back link next to the theme toggle (the full nav lives on index.html) */
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: var(--mb-1-5);
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.nav-back i {
+  color: var(--accent-color);
+  transition: transform 0.3s ease;
+}
+
+.nav-back:hover {
+  color: var(--accent-color);
+}
+
+.nav-back:hover i {
+  transform: translateX(-3px);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The toggle is the last item in the bar, so drop the right spacing the shared icon rule adds */
+.nav-btns .theme-toggle .change-theme {
+  margin-right: 0;
+}
+
+.nav-back:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+/* Title block */
+.hobby-page-container {
+  max-width: 1000px;
+}
+
+.hobby-page .section-subtitle {
+  margin-bottom: var(--mb-1-5);
+}
+
+.hobby-page-badge {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--mb-1-5);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Switcher between the three lists */
+.hobby-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: var(--mb-2-5);
+}
+
+.hobby-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--container-color);
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  box-shadow: var(--shadow-sm);
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.hobby-switch a i {
+  color: var(--accent-color);
+}
+
+.hobby-switch a:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.hobby-switch a[aria-current="page"] {
+  background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  border-color: transparent;
+  color: #fff;
+}
+
+.hobby-switch a[aria-current="page"] i,
+.hobby-switch a[aria-current="page"]:hover {
+  color: #fff;
+}
+
+.hobby-switch a[aria-current="page"]:hover {
+  transform: none;
+}
+
+.hobby-switch a:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* The list */
+.hobby-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.hobby-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1.1rem 0.9rem 1.25rem;
+  overflow: hidden;
+  background: var(--container-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hobby-list-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent-color), var(--primary-color));
+}
+
+.hobby-list-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(22, 160, 133, 0.12);
+  background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  color: var(--accent-color);
+  font-size: 0.85rem;
+}
+
+.hobby-list-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.hobby-list-title {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.hobby-list-meta {
+  color: var(--text-color-light);
+  font-size: var(--smaller-font-size);
+}
+
+@media (hover: hover) {
+  .hobby-list-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Shown instead of the list until the entries are added */
+.hobby-empty {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--container-color);
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+}
+
+.hobby-empty-icon {
+  display: block;
+  margin-bottom: var(--mb-1);
+  color: var(--accent-color);
+  font-size: 2rem;
+}
+
+.hobby-empty h2 {
+  margin-bottom: var(--mb-0-5);
+  font-size: var(--h3-font-size);
+}
+
+.hobby-empty p {
+  color: var(--text-color-light);
+}
+
+/* The footer title is a <p> on these pages (the page title is the only <h1>) */
+p.footer-title {
+  font-weight: var(--font-bold);
+}
+
+/* Entrance: title block first, then the switcher and the list */
+@keyframes hobbyRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-page-container > * {
+    animation: hobbyRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hobby-page-container > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .hobby-page-container > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .hobby-page-container > :nth-child(4) {
+    animation-delay: 0.15s;
+  }
+
+  .hobby-page-container > :nth-child(5) {
+    animation-delay: 0.2s;
+  }
+}
+
+@media screen and (max-width: 479.98px) {
+  .nav-back {
+    margin-right: var(--mb-1);
+  }
+
+  .nav-back-prefix {
+    display: none;
+  }
+
+  .hobby-page-badge {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.25rem;
+  }
+
+  .hobby-switch a {
+    padding: 0.4rem 0.85rem;
+  }
+
+  /* denser cards so a long list doesn't turn into an endless scroll */
+  .hobby-list {
+    gap: 0.75rem;
+  }
+
+  .hobby-list-item {
+    min-height: 3.75rem;
+    padding: 0.65rem 1rem 0.65rem 1.1rem;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .hobby-switch {
+    gap: 0.4rem;
+  }
+
+  .hobby-switch a {
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+  }
+}

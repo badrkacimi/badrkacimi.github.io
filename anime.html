@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="The anime Badr Kacimi has watched and loved." name="description">
+    <meta content="Badr Kacimi" name="copyright">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="assets/favicon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+    <link href="assets/favicon/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="assets/favicon/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
+    <link href="assets/favicon/site.webmanifest" rel="manifest">
+    <title>My Anime List | Badr Kacimi</title>
+</head>
+
+<body>
+<script>
+    /* Apply the saved theme before the first paint (same localStorage keys as js/main.js) */
+    try { if (localStorage.getItem("selected-theme") === "dark") document.body.classList.add("dark-theme") } catch (e) {}
+</script>
+
+<header class="header" id="header">
+    <nav class="nav container">
+        <a class="nav-logo" href="index.html">Badr</a>
+        <div class="nav-btns">
+            <a class="nav-back" href="index.html#hobbies"><i class="fas fa-arrow-left"></i> <span class="nav-back-prefix">Back to </span>Portfolio</a>
+            <button class="theme-toggle" id="theme-button" type="button" aria-label="Dark mode" aria-pressed="false">
+                <i class="fas fa-moon change-theme"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main class="main">
+
+    <section class="hobby-page section">
+        <div class="container hobby-page-container">
+            <span class="hobby-page-badge" aria-hidden="true"><i class="fas fa-star"></i></span>
+            <h1 class="section-title">My Anime List</h1>
+            <span class="section-subtitle">A lifelong love of anime &amp; manga since 1999</span>
+
+            <nav class="hobby-switch" aria-label="Hobby lists">
+                <a href="anime.html" aria-current="page"><i class="fas fa-star"></i> Anime</a>
+                <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+                <a href="games.html"><i class="fas fa-gamepad"></i> Games</a>
+            </nav>
+
+            <!-- To add an entry, copy one <li> line. For a second, smaller line under the title, add
+                 <span class="hobby-list-meta">2016 · Mystery</span> inside .hobby-list-text after the title. -->
+            <ul class="hobby-list">
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Sword Art Online</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Erased</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Dragon Ball</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Hunter x Hunter</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">The Kabocha Wine</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Attack on Titan</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Gangsta.</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Fullmetal Alchemist</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Code Geass</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">One Piece</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">High School DxD</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Durarara!!</span></span></li>
+                <li class="hobby-list-item"><span class="hobby-list-icon" aria-hidden="true"><i class="fas fa-star"></i></span><span class="hobby-list-text"><span class="hobby-list-title">Soul Eater</span></span></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-bg">
+        <div class="footer-container container grid">
+            <div class="footer-texts">
+                <p class="footer-title">Badr Kacimi</p>
+                <span class="footer-subtitle">إِن يَنصُرْكُمُ اللَّهُ فَلَا غَالِبَ لَكُمْ</span>
+            </div>
+            <ul class="footer-links">
+                <li>
+                    <a class="footer-link" href="index.html">Portfolio</a>
+                </li>
+                <li>
+                    <a class="footer-link" href="anime.html">Anime</a>
+                </li>
+                <li>
+                    <a class="footer-link" href="movies.html">Movies</a>
+                </li>
+                <li>
+                    <a class="footer-link" href="games.html">Games</a>
+                </li>
+            </ul>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/badr-kacimi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in footer-social"></i>
+                </a>
+                <a href="https://www.instagram.com/badr_kacimi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fab fa-instagram footer-social"></i>
+                </a>
+                <a href="https://x.com/BadrKacimi" target="_blank" rel="noopener noreferrer" aria-label="X">
+                    <i class="fab fa-twitter footer-social"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script crossorigin="anonymous" src="https://kit.fontawesome.com/027d3564f6.js"></script>
+<script src="js/subpage.js"></script>
+
+</body>
+
+</html>
